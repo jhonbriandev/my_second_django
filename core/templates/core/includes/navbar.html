@@ -1,0 +1,13 @@
+<div style="background: #2c3e50; color: white; padding: 10px; display:flex; justify-content: space-between;">
+
+    <div>
+        <strong>Farmacia Sistema</strong>
+    </div>
+
+    <div>
+        Usuario: {{ request.user.username }} |
+        Rol: {{ request.user.rol }} |
+        <a href="{% url 'logout' %}" style="color:white;">Cerrar sesión</a>
+    </div>
+
+</div>

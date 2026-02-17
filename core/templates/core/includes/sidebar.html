@@ -1,0 +1,23 @@
+<div style="width: 200px; background: #ecf0f1; padding: 15px;">
+
+    <h4>Menú</h4>
+
+    <ul style="list-style: none; padding: 0;">
+
+        <li><a href="{% url 'dashboard' %}">Principal</a></li>
+
+        <li><a href="{% url 'list_product' %}">Productos</a></li>
+
+        <li><a href="{% url 'list_category' %}">Categorías</a></li>
+
+        <li><a href="{% url 'list_supplier' %}">Proveedores</a></li>
+
+        {% if request.user.rol != 'cashier' %}
+            <li><a href="#">Compras</a></li>
+        {% endif %}
+
+        <li><a href="#">Ventas</a></li>
+
+    </ul>
+
+</div>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmacia</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+{% if request.user.is_authenticated %}
+
+    <!-- Barra superior -->
+    {% include 'core/includes/navbar.html' %}
+
+    <div style="display: flex;">
+
+        <!-- Barra lateral -->
+        {% include 'core/includes/sidebar.html' %}
+
+        <!-- Contenido dinámico -->
+        <div style="flex: 1; padding: 20px;">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+    </div>
+
+{% else %}
+
+    {% block auth_content %}
+    {% endblock %}
+
+{% endif %}
+
+</body>
+</html>

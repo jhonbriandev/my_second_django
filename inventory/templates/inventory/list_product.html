@@ -1,0 +1,61 @@
+{% extends 'core/home.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Productos</title>
+</head>
+<body>
+    {% if request.user.rol != 'cashier' %}
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Categoria</th>
+                <th>Proveedor</th>
+                <th>Precio Compra</th>
+                <th>Precio Venta</th>
+                <th>Stock</th>
+                <th>Activo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in product %}
+            <tr>
+                <td>{{ p.name }}</td>
+                <td>{{ p.description }}</td>
+                <td>{{ p.category }}</td>
+                <td>{{ p.supplier }}</td>
+                <td>{{ p.price_purchase }}</td>
+                <td>{{ p.price_sales }}</td>
+                <td>{{ p.stock }}</td>
+                
+                <td>{{ p.active }}</td>
+              
+               
+                <td>
+                    <a href="{% url 'edit_product' p.id %}">Editar</a>
+
+                    {% if request.user.rol == 'admin' %}
+                        <a href="{% url 'delete_product' p.id %}">Eliminar</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No hay Productos registradas</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <ul><a href="{%url 'create_product' %}"> Nuevo Producto</a></ul>   
+    <ul><a href="{%url 'dashboard' %}"> Volver</a></ul>   
+    {% endif %}
+</body>
+</html>
+{% endblock %}

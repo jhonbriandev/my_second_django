@@ -1,0 +1,13 @@
+{% extends 'core/home.html' %}
+{% block content %}
+
+<h2>Editar Producto</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Actualizar</button>
+</form>
+
+<a href="{% url 'list_product' %}">Volver</a>
+{% endblock %}
